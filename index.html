@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="O‘zbekcha PDF kitoblarni kirill yozuvidan lotin yozuviga o‘girish xizmati.">
+  <title>PDF Kirill → Lotin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div class="logo">K<span>→</span>L</div>
+      <span class="tag">BEPUL PDF KONVERTOR</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">O‘ZBEKCHA PDF KONVERTOR</div>
+      <h1>Kitobingizni <span>bir zumda</span> o‘giring.</h1>
+      <p class="intro">PDF hujjatlaringizdagi o‘zbekcha kirill matnini lotin yozuviga aylantiring. Telefon va kompyuterda ishlaydi.</p>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      <form class="upload-card" method="post" enctype="multipart/form-data" id="uploadForm">
+        <label class="drop-zone" for="pdf_file" id="dropZone">
+          <div class="pdf-icon">PDF</div>
+          <strong id="fileTitle">PDF faylingizni tanlang</strong>
+          <span id="fileHint">Bu yerga bosing yoki faylni tashlang</span>
+          <small>PDF format · Maksimal hajm 25 MB</small>
+          <input type="file" name="pdf_file" id="pdf_file" accept="application/pdf,.pdf" required>
+        </label>
+        <button type="submit" id="submitBtn">Kirilldan lotinga o‘girish <span>→</span></button>
+        <div class="privacy">Fayl faqat konvertatsiya uchun qayta ishlanadi. Serverda doimiy saqlanmaydi.</div>
+      </form>
+    </section>
+
+    <section class="steps">
+      <h2>Qanday ishlaydi?</h2>
+      <div class="step-grid">
+        <article><div class="step-num">01</div><h3>PDF yuklang</h3><p>Telefon yoki kompyuteringizdan kitobni tanlang.</p></article>
+        <article><div class="step-num">02</div><h3>Konvertatsiya</h3><p>O‘zbek kirill harflari lotin yozuviga almashtiriladi.</p></article>
+        <article><div class="step-num">03</div><h3>Yuklab oling</h3><p>Yangi PDF faylni qurilmangizga saqlang.</p></article>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>Eslatma</strong>
+      <p>Eng yaxshi natija matni belgilash mumkin bo‘lgan PDF fayllarda olinadi. Skanerlangan, ya’ni sahifalari rasm ko‘rinishidagi kitoblar uchun OCR funksiyasi kerak. Sahifa dizayni, shrift va joylashuv murakkab PDF hujjatlarda o‘zgarishi mumkin.</p>
+    </section>
+
+    <footer>© 2026 PDF Kirill → Lotin · O‘zbek tili uchun yaratilgan</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
